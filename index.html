@@ -2,233 +2,112 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>가상현실 콘텐츠 소개</title>
   <style>
-    :root {
-      --bg: #f7f7f7;
-      --text: #222;
-      --sub: #555;
-      --accent: #2f7d6d;
-      --line: #cfd8d3;
-    }
-
-    * { box-sizing: border-box; }
-
     body {
-      margin: 0;
-      font-family: "Noto Sans KR", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      margin: 0; padding: 0;
+      font-family: "Noto Sans KR", sans-serif;
+      background: #fafafa; color: #222;
     }
-
     header {
-      text-align: center;
-      padding: 80px 20px 40px;
+      text-align: center; padding: 60px 20px;
     }
+    header h1 { margin:0; font-size: 2.5rem; color:#2f7d6d; }
+    header p { margin-top:8px; color:#555; font-size:1rem; }
 
-    header h1 {
-      margin: 0 0 12px;
-      font-size: 2.4rem;
-      font-weight: 700;
-    }
-
-    header p {
-      margin: 0 auto;
-      max-width: 720px;
-      color: var(--sub);
-    }
-
-    main {
-      padding: 40px 20px 120px;
-      display: flex;
-      justify-content: center;
-    }
-
-    /* Tree layout */
-    .tree {
+    #tree-container {
+      width:100%; height:1100px;
       position: relative;
-      width: 100%;
-      max-width: 1100px;
-      min-height: 900px;
+      overflow-x:hidden;
     }
-
-    .trunk {
-      position: absolute;
-      left: 50%;
-      top: 160px;
-      transform: translateX(-50%);
-      width: 4px;
-      height: 520px;
-      background: linear-gradient(to bottom, var(--accent), var(--line));
-      opacity: 0;
-    }
-
     .node {
-      position: absolute;
-      background: #fff;
-      border-radius: 12px;
-      padding: 18px 20px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
-      max-width: 280px;
-      opacity: 0;
-      transform: translateY(20px);
+      position:absolute; padding:12px 14px;
+      background:#fff; border-radius:10px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.08);
+      opacity:0; transform: scale(0.8);
+      transition: .6s ease;
+      max-width:260px;
+      font-size:0.9rem;
+    }
+    .node h3 { margin:0 0 6px; font-size:1.1rem; color:#2f7d6d; }
+    .node p { margin:0; color:#555; }
+
+    .central {
+      left:50%; top:80px;
+      transform: translate(-50%,0);
+      font-weight:bold;
+      border: 3px solid #2f7d6d;
+      padding:18px 20px;
+      font-size:1.2rem;
     }
 
-    .node h2,
-    .node h3 {
-      margin: 0 0 8px;
-      font-weight: 600;
-    }
+    svg.branch-lines { position:absolute; left:0; top:0; width:100%; height:100%; }
 
-    .node p {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--sub);
-    }
-
-    /* Central topic */
-    .node.main {
-      left: 50%;
-      top: 80px;
-      transform: translate(-50%, 20px);
-      border: 2px solid var(--accent);
-      max-width: 340px;
-      text-align: center;
-    }
-
-    .node.main h2 {
-      color: var(--accent);
-      font-size: 1.4rem;
-    }
-
-    /* Branch lines */
-    .branch {
-      position: absolute;
-      height: 2px;
-      background: var(--line);
-      transform-origin: left center;
-      opacity: 0;
-    }
-
-    /* Individual nodes positioning */
-    .edu { left: 15%; top: 260px; }
-    .game { left: 65%; top: 260px; }
-    .med { left: 10%; top: 460px; }
-    .tour { left: 70%; top: 460px; }
-    .meta { left: 40%; top: 640px; }
-
-    /* Scroll hint */
-    .scroll-hint {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.85rem;
-      color: var(--sub);
-      opacity: 0.7;
-    }
-
-    @media (max-width: 900px) {
-      .tree { min-height: 1100px; }
-      .edu, .med { left: 5%; }
-      .game, .tour { left: 55%; }
-      .meta { left: 20%; }
+    .visible {
+      opacity:1; transform: scale(1);
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>가상현실(VR) 콘텐츠의 세계</h1>
-    <p>
-      가상현실은 하나의 중심 기술을 기반으로 다양한 분야로 가지를 뻗으며
-      새로운 경험과 가치를 만들어내고 있습니다.
-    </p>
-  </header>
 
-  <main>
-    <section class="tree">
-      <div class="node main">
-        <h2>가상현실 콘텐츠</h2>
-        <p>
-          현실과 가상을 연결하는 몰입형 기술로,
-          학습·엔터테인먼트·산업 전반에 영향을 미침
-        </p>
-      </div>
+<header>
+  <h1>가상현실(VR) 콘텐츠의 세계</h1>
+  <p>가상현실 콘텐츠는 현실을 넘어 새로운 경험을 제공하는 핵심 기술이며, 교육·게임·의료·관광 등 다양한 분야로 확장되고 있다. 아래 나무 구조를 통해 주요 활용 분야를 확인해 보세요.</p>
+</header>
 
-      <div class="trunk"></div>
+<div id="tree-container">
+  <!-- SVG for branches -->
+  <svg class="branch-lines" xmlns="http://www.w3.org/2000/svg">
+    <!-- trunk -->
+    <path id="trunk" d="M50%,180 Q50%,250 50%,500" stroke="#8c6a43" stroke-width="6" fill="none"/>
+    <!-- branches -->
+    <path d="M50%,300 C30%,350 20%,420 15%,500" stroke="#8c6a43" stroke-width="4" fill="none"/>
+    <path d="M50%,350 C70%,380 85%,450 80%,530" stroke="#8c6a43" stroke-width="4" fill="none"/>
+    <path d="M50%,420 C25%,460 15%,550 18%,650" stroke="#8c6a43" stroke-width="4" fill="none"/>
+    <path d="M50%,450 C75%,470 90%,550 92%,650" stroke="#8c6a43" stroke-width="4" fill="none"/>
+  </svg>
 
-      <div class="node edu">
-        <h3>교육 · 훈련</h3>
-        <p>
-          위험하거나 비용이 높은 상황을
-          안전한 가상 환경에서 반복 학습 가능
-        </p>
-      </div>
+  <!-- central node -->
+  <div class="node central" id="central">
+    <h3>가상현실 콘텐츠</h3>
+    <p>몰입형 디지털 경험으로 시공간 제약을 넘어서는 다양한 분야로 확장된다.</p>
+  </div>
 
-      <div class="node game">
-        <h3>게임 · 엔터테인먼트</h3>
-        <p>
-          사용자가 직접 세계 안에 들어가
-          상호작용하는 몰입형 경험 제공
-        </p>
-      </div>
+  <!-- leaf nodes (branches) -->
+  <div class="node" id="edu" style="left:12%; top:440px;">
+    <h3>교육 · 훈련</h3>
+    <p>가상 실습·학습 환경에서 안전하고 반복 가능한 몰입형 교육 제공.</p>
+  </div>
 
-      <div class="node med">
-        <h3>의료 · 치료</h3>
-        <p>
-          재활 치료, 수술 시뮬레이션 등
-          실제 적용 가능한 의료 콘텐츠 활용
-        </p>
-      </div>
+  <div class="node" id="game" style="left:75%; top:380px;">
+    <h3>게임 · 엔터테인먼트</h3>
+    <p>사용자 참여형 몰입 게임과 인터랙티브 경험 제공.</p>
+  </div>
 
-      <div class="node tour">
-        <h3>관광 · 문화</h3>
-        <p>
-          시공간의 제약 없이
-          세계의 장소와 문화유산 체험
-        </p>
-      </div>
+  <div class="node" id="med" style="left:10%; top:620px;">
+    <h3>의료 · 재활</h3>
+    <p>재활 치료와 수술 시뮬레이션 플랫폼으로 활용 가능.</p>
+  </div>
 
-      <div class="node meta">
-        <h3>메타버스 · 소셜</h3>
-        <p>
-          가상 공간에서의 사회적 교류와
-          새로운 디지털 정체성 형성
-        </p>
-      </div>
-    </section>
-  </main>
+  <div class="node" id="tour" style="left:78%; top:620px;">
+    <h3>관광 · 체험</h3>
+    <p>가상 환경에서의 문화유산·관광 체험 제공.</p>
+  </div>
+</div>
 
-  <div class="scroll-hint">스크롤하여 전체 구조를 살펴보세요</div>
+<script>
+  // reveal nodes on scroll
+  const nodes = document.querySelectorAll('.node');
+  window.addEventListener('scroll', ()=>{
+    nodes.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if(rect.top < window.innerHeight - 50) {
+        el.classList.add('visible');
+      }
+    });
+  });
+</script>
 
-  <script>
-    const nodes = document.querySelectorAll('.node');
-    const trunk = document.querySelector('.trunk');
-
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = 1;
-          entry.target.style.transform = entry.target.classList.contains('main')
-            ? 'translate(-50%, 0)'
-            : 'translateY(0)';
-        }
-      });
-    }, { threshold: 0.3 });
-
-    nodes.forEach(n => observer.observe(n));
-
-    const trunkObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          trunk.style.opacity = 1;
-        }
-      });
-    }, { threshold: 0.1 });
-
-    trunkObserver.observe(trunk);
-  </script>
 </body>
 </html>
